@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>WMEND Mudanças – Orçamento</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#222}
+
+nav{background:#04183c;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:999;border-bottom:3px solid #1a72e8}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo img{height:44px;object-fit:contain}
+.nav-brand{color:#fff;font-weight:900;font-size:15px;line-height:1.2}
+.nav-brand span{color:#7ab4f5;font-size:11px;font-weight:400;display:block}
+.nav-tel{color:#fff;font-size:14px;font-weight:700;text-decoration:none
+.nav-tel:hover{color:#7ab4f5}
+
+.hero{position:relative;overflow:hidden;padding:48px 5% 36px;background:#04183c}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.22}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(4,24,60,.88),rgba(4,48,107,.75))}
+.hero-inner{position:relative;z-index:1}
+.hero-tag{display:inline-block;background:rgba(26,114,232,.25);border:1px solid #1a72e8;color:#7ab4f5;padding:5px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);color:#fff;font-weight:900;line-height:1.2;margin-bottom:8px}
+.hero h1 span{color:#1a72e8}
+.hero-sub{color:#a8c0e8;font-size:.95rem;line-height:1.7;max-width:560px;margin-bottom:22px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;text-align:center}
+.pill strong{display:block;font-size:14px;color:#1a72e8}
+
+.container{max-width:640px;margin:0 auto;padding:0 16px 40px}
+
+.sec-head{background:#1a72e8;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;border-radius:8px 8px 0 0;margin-top:20px}
+.sec-head.green{background:#0b6e2e}
+.sec-body{background:#fff;padding:20px;border-radius:0 0 8px 8px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+
+.lbl{font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;margin-top:14px;display:block}
+.lbl:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #dde3ef;border-radius:8px;font-size:.93rem;font-family:inherit;background:#fafbfd;color:#222;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#1a72e8}
+.row2{display:grid;grid-template-columns:1fr 80px;gap:10px}
+.row2-tel{display:grid;grid-template-columns:90px 1fr;gap:10px}
+textarea{resize:vertical;min-height:90px}
+.hint{font-size:.78rem;color:#888;margin-top:4px}
+
+.tg{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tb{display:flex;align-items:center;gap:7px;padding:10px 16px;border:1.5px solid #dde3ef;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:500;background:#fff;transition:all .2s;user-select:none}
+.tb .dot{width:14px;height:14px;border-radius:50%;border:2px solid #bbb;transition:all .2s;flex-shrink:0}
+.tb.on{border-color:#1a72e8;background:#eef4ff}
+.tb.on .dot{background:#1a72e8;border-color:#1a72e8}
+
+.rc{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1.5px solid #dde3ef;border-radius:8px;cursor:pointer;font-size:.93rem;font-weight:500;background:#fff;margin-top:8px;transition:all .2s;user-select:none}
+.rc .dot{width:16px;height:16px;border-radius:50%;border:2px solid #bbb;flex-shrink:0;transition:all .2s}
+.rc.on{border-color:#1a72e8;background:#eef4ff;color:#1a72e8;font-weight:700}
+.rc.on .dot{background:#1a72e8;border-color:#1a72e8}
+
+.vol-bar{background:#04183c;color:#fff;padding:14px 20px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.vol-bar .vl{font-size:.85rem;color:#a8c0e8}
+.vol-bar .vl strong{display:block;font-size:1rem;color:#fff}
+.vol-badge{background:#1a72e8;color:#fff;padding:8px 16px;border-radius:20px;font-weight:900;font-size:1.1rem}
+
+.acc{border:1.5px solid #dde3ef;border-radius:8px;margin-top:10px;overflow:hidden}
+.acc-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;cursor:pointer;background:#fff;font-weight:700;font-size:.97rem;transition:background .2s}
+.acc-h:hover{background:#f5f8ff}
+.acc-arrow{color:#888;font-size:.8rem;transition:transform .3s}
+.acc-b{display:none;border-top:1px solid #eee}
+
+.item-row{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #f0f0f0}
+.item-row:last-child{border-bottom:none}
+.item-name{font-size:.9rem;font-weight:600}
+.item-vol{font-size:.75rem;color:#888}
+.ctrl{display:flex;align-items:center;gap:8px}
+.cb{width:30px;height:30px;border-radius:50%;border:1.5px solid #ddd;background:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;transition:all .2s;flex-shrink:0}
+.cb:hover{border-color:#1a72e8;color:#1a72e8}
+.cnum{min-width:24px;text-align:center;font-weight:700;font-size:.95rem}
+
+.add-row{display:flex;gap:8px;margin:12px 18px}
+.add-row input{flex:1;padding:10px 12px;border:1.5px solid #ddd;border-radius:8px;font-size:.88rem}
+.add-row button{background:#1a72e8;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:.88rem;white-space:nowrap}
+
+.wpp-box{background:#fff;border-radius:12px;padding:24px 20px;margin-top:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.wpp-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;padding:18px;border:none;border-radius:12px;font-size:1rem;font-weight:900;cursor:pointer;letter-spacing:.3px;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(37,211,102,.35)}
+.wpp-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.45)}
+.wpp-info{margin-top:10px;color:#888;font-size:.8rem;line-height:1.6}
+
+.dica{background:#fffbe6;border:1.5px solid #f0c040;border-radius:10px;padding:16px 18px;margin-top:16px;display:flex;gap:12px;align-items:flex-start}
+.dica p{font-size:.88rem;color:#665500;line-height:1.6}
+.dica p strong{display:block;margin-bottom:2px;color:#444}
+
+.dep-sec{padding:40px 5%;background:#04183c}
+.dep-tag{color:#7ab4f5;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.dep-sec h2{color:#fff;font-size:1.6rem;font-weight:900;margin-bottom:24px}
+.dep-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:20px;margin-bottom:14px}
+.dep-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dep-av{width:42px;height:42px;border-radius:50%;background:#1a72e8;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1rem;flex-shrink:0}
+.dep-name{color:#fff;font-weight:700;font-size:.9rem}
+.dep-route{color:#1a72e8;font-size:.8rem;font-weight:600}
+.dep-time{color:#7a9ed0;font-size:.75rem}
+.dep-stars{color:#f5c518;font-size:.9rem;margin-bottom:8px}
+.dep-text{color:#ccd6f0;font-size:.88rem;line-height:1.7;font-style:italic}
+
+footer{background:#050d1a;color:#7a9ed0;padding:28px 5%;font-size:.82rem;line-height:2;text-align:center}
+footer strong{color:#fff}
+footer a{color:#1a72e8;text-decoration:none}
+
+.fab{position:fixed;bottom:20px;right:20px;background:#25d366;color:#fff;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.5);z-index:9999;transition:transform .2s}
+.fab:hover{transform:scale(1.1)}
+
+@media(max-width:480px){.row2{grid-template-columns:1fr 70px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <img src="01.png" alt="WMEND Mudanças">
+    <div class="nav-brand">WMEND MUDANÇAS<span>Qualidade, Excelência e Rapidez</span></div>
+  </div>
+  <a href="tel:+5521980253307" class="nav-tel">📲 (21) 98025-3307</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"><img src="02.png" alt=""></div>
+  <div class="hero-inner">
+    <div class="hero-tag">🚛 Mudanças & Fretes em Todo o Brasil</div>
+    <h1>Sua mudança em<br><span>boas mãos</span></h1>
+    <p class="hero-sub">Planejamento, embalagem, transporte e descarga com segurança, pontualidade e atendimento humanizado — em todo o Brasil.</p>
+    <div class="pills">
+      <div class="pill"><strong>Res.</strong>RESIDENCIAL</div>
+      <div class="pill"><strong>Com.</strong>COMERCIAL</div>
+      <div class="pill"><strong>Inter.</strong>INTERESTADUAL</div>
+      <div class="pill"><strong>Frete</strong>RÁPIDO</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="sec-head">🔴 Quero me mudar de:</div>
+  <div class="sec-body">
+    <label class="lbl">Estado</label>
+    <select id="de-est" onchange="loadCidades('de')"><option value="">Selecione o estado</option></select>
+    <label class="lbl">Cidade</label>
+    <select id="de-cid" disabled><option value="">Selecione primeiro o estado</option></select>
+    <p class="hint">🔒 Selecione o estado para desbloquear as cidades</p>
+    <label class="lbl">Bairro</label>
+    <input type="text" id="de-bairro" placeholder="Ex: Jardim Carioca">
+    <label class="lbl">Rua / Logradouro e Número</label>
+    <div class="row2">
+      <input type="text" id="de-rua" placeholder="Ex: Rua Estocolmo">
+      <input type="text" id="de-num" placeholder="Nº">
+    </div>
+    <label class="lbl">Tipo de imóvel</label>
+    <div class="tg" id="tg-imovel-de">
+      <div class="tb on" onclick="setToggle('tg-imovel-de',this)"><div class="dot"></div>🏠 Casa</div>
+      <div class="tb" onclick="setToggle('tg-imovel-de',this)"><div class="dot"></div>🏢 Apartamento</div>
+    </div>
+  </div>
+
+  <div class="sec-head green">🟢 Para:</div>
+  <div class="sec-body">
+    <label class="lbl">Estado</label>
+    <select id="para-est" onchange="loadCidades('para')"><option value="">Selecione o estado</option></select>
+    <label class="lbl">Cidade</label>
+    <select id="para-cid" disabled><option value="">Selecione primeiro o estado</option></select>
+    <p class="hint">🔒 Selecione o estado para desbloquear as cidades</p>
+    <label class="lbl">Bairro</label>
+    <input type="text" id="para-bairro" placeholder="Ex: Miramar">
+    <label class="lbl">Rua / Logradouro e Número</label>
+    <div class="row2">
+      <input type="text" id="para-rua" placeholder="Ex: Av. Epitácio Pessoa">
+      <input type="text" id="para-num" placeholder="Nº">
+    </div>
+    <label class="lbl">Tipo de imóvel</label>
+    <div class="tg" id="tg-imovel-para">
+      <div class="tb on" onclick="setToggle('tg-imovel-para',this)"><div class="dot"></div>🏠 Casa</div>
+      <div class="tb" onclick="setToggle('tg-imovel-para',this)"><div class="dot"></div>🏢 Apartamento</div>
+    </div>
+  </div>
+
+  <div class="sec-head">🚛 Tipo de serviço</div>
+  <div class="sec-body">
+    <label class="lbl">O que você precisa?</label>
+    <div id="tg-servico">
+      <div class="rc on" onclick="setRadio('tg-servico',this)"><div class="dot"></div>🏠 Mudança Residencial</div>
+      <div class="rc" onclick="setRadio('tg-servico',this)"><div class="dot"></div>🏢 Mudança Comercial</div>
+      <div class="rc" onclick="setRadio('tg-servico',this)"><div class="dot"></div>📦 Frete / Entrega Rápida</div>
+      <div class="rc" onclick="setRadio('tg-servico',this)"><div class="dot"></div>🗺️ Mudança Interestadual</div>
+    </div>
+  </div>
+
+  <div class="sec-head">📅 Data da mudança / frete</div>
+  <div class="sec-body">
+    <label class="lbl">Data prevista</label>
+    <input type="date" id="data">
+    <label class="lbl">A data é flexível?</label>
+    <div class="tg" id="tg-flexivel">
+      <div class="tb on" onclick="setToggle('tg-flexivel',this)"><div class="dot"></div>✅ Sim</div>
+      <div class="tb" onclick="setToggle('tg-flexivel',this)"><div class="dot"></div>❌ Não</div>
+    </div>
+  </div>
+
+  <div class="vol-bar">
+    <div class="vl"><strong>📐 Volume estimado (m³)</strong>Calculado automaticamente conforme os itens</div>
+    <div class="vol-badge" id="vol">0,0 m³</div>
+  </div>
+
+  <div class="acc">
+    <div class="acc-h" onclick="togAcc(this)"><span>🛋️ Sala de Estar</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-b" id="c-sala"></div>
+  </div>
+  <div class="acc">
+    <div class="acc-h" onclick="togAcc(this)"><span>🛏️ Quartos</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-b" id="c-quartos"></div>
+  </div>
+  <div class="acc">
+    <div class="acc-h" onclick="togAcc(this)"><span>🍳 Cozinha e Área de Serviço</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-b" id="c-cozinha"></div>
+  </div>
+  <div class="acc">
+    <div class="acc-h" onclick="togAcc(this)"><span>💼 Escritório</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-b" id="c-escritorio"></div>
+  </div>
+  <div class="acc">
+    <div class="acc-h" onclick="togAcc(this)"><span>📦 Caixas e Volumes</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-b" id="c-caixas"></div>
+  </div>
+  <div class="acc">
+    <div class="acc-h" onclick="togAcc(this)"><span>➕ Outros Itens</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-b">
+      <div class="add-row">
+        <input type="text" id="outro-nome" placeholder="Nome do item">
+        <button onclick="addOutro()">+ Adicionar</button>
+      </div>
+      <div id="c-outros"></div>
+    </div>
+  </div>
+
+  <div class="sec-head">🔧 Embalagem, Desmontagem e Montagem</div>
+  <div class="sec-body">
+    <label class="lbl">Precisa de desmontagem / montagem de móveis?</label>
+    <div class="tg" id="tg-desmont">
+      <div class="tb on" onclick="setToggle('tg-desmont',this)"><div class="dot"></div>✅ Sim</div>
+      <div class="tb" onclick="setToggle('tg-desmont',this)"><div class="dot"></div>❌ Não</div>
+      <div class="tb" onclick="setToggle('tg-desmont',this)"><div class="dot"></div>🤔 Não sei ainda</div>
+    </div>
+    <label class="lbl">Precisa de embalagem dos itens?</label>
+    <div class="tg" id="tg-embal">
+      <div class="tb on" onclick="setToggle('tg-embal',this)"><div class="dot"></div>✅ Sim</div>
+      <div class="tb" onclick="setToggle('tg-embal',this)"><div class="dot"></div>❌ Não</div>
+    </div>
+  </div>
+
+  <div class="sec-head">👤 Seus dados</div>
+  <div class="sec-body">
+    <label class="lbl">Nome completo</label>
+    <input type="text" id="nome" placeholder="Digite seu nome">
+    <label class="lbl">E-mail</label>
+    <input type="email" id="email" placeholder="seu@email.com">
+    <label class="lbl">WhatsApp</label>
+    <div class="row2-tel">
+      <input type="tel" id="ddd" placeholder="DDD">
+      <input type="tel" id="numero" placeholder="Número">
+    </div>
+    <label class="lbl">Observações (opcional)</label>
+    <textarea id="obs" placeholder="Itens frágeis, acesso difícil, condomínio, horário preferido..."></textarea>
+  </div>
+
+  <div class="dica">
+    <span style="font-size:1.6rem">📸</span>
+    <p><strong>Dica: envie fotos pelo WhatsApp!</strong>Após solicitar, mande fotos e vídeos dos seus móveis na conversa. Isso agiliza muito o orçamento! 😊</p>
+  </div>
+
+  <div class="wpp-box">
+    <button class="wpp-btn" onclick="enviar()">
+      <span style="font-size:1.4rem">💬</span> PEÇA O ORÇAMENTO DO SEU FRETE OU MUDANÇA
+    </button>
+    <div class="wpp-info">
+      Direcionado ao WhatsApp da WMEND · (21) 98025-3307<br>
+      Seg–Sáb 8h–18h · Dom 8h–14h · Resposta em até 2 horas úteis
+    </div>
+  </div>
+
+</div>
+
+<div class="dep-sec">
+  <div class="container" style="padding-bottom:0">
+    <div class="dep-tag">Avaliações de clientes</div>
+    <h2>O que dizem sobre a WMEND</h2>
+    <div class="dep-card">
+      <div class="dep-top"><div class="dep-av">R</div><div><div class="dep-name">Regina Guedes</div><div class="dep-route">Rio de Janeiro ▶ João Pessoa · PB</div><div class="dep-time">Há 4 horas · Google</div></div></div>
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-text">"Super recomendado, pontualidade, responsabilidade e compromisso com prazos de retirada e entrega. Minhas encomendas chegaram perfeitas e no prazo. Mais uma vez, obrigada pelo compromisso com o cliente."</div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-top"><div class="dep-av">L</div><div><div class="dep-name">Luciana Souza</div><div class="dep-route">Rio de Janeiro · RJ</div><div class="dep-time">Há 32 minutos · Google · 3 avaliações</div></div></div>
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-text">"Como sempre, serviço prestado com excelência. Já contratei diversas vezes, indiquei para familiares e amigos. Recomendo. Atendimento pontual, de confiança e cuidadoso."</div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-top"><div class="dep-av">D</div><div><div class="dep-name">Davi Lima</div><div class="dep-route">Rio de Janeiro · RJ</div><div class="dep-time">Há 28 minutos · Google</div></div></div>
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-text">"Experiência muito boa. As coisas muito bem embaladas. Gostei demais e vou indicar a empresa para mais pessoas. Nada a reclamar, só agradecer."</div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-top"><div class="dep-av">A</div><div><div class="dep-name">Aline Nascimento</div><div class="dep-route">Rio de Janeiro · RJ</div><div class="dep-time">Google · 5 estrelas</div></div></div>
+      <div class="dep-stars">★★★★★</div>
+      <div class="dep-text">"Serviço Top!!! Caminhão de ótima qualidade, espaçoso, ajudantes e motorista super educados e solícitos! Móveis cuidadosamente armazenados. Super Indico!!!"</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>🚛 WMEND MUDANÇAS</strong><br>
+  Transportando o que é importante para você, com responsabilidade e excelência.<br>
+  📍 R. Estocolmo, 139 – Jardim Carioca, Rio de Janeiro – RJ<br>
+  📲 <a href="tel:+5521980253307">(21) 98025-3307</a> &nbsp;|&nbsp; <a href="tel:+5583996825782">(83) 99682-5782</a><br>
+  🌐 <a href="https://www.wmendmudancas.com.br" target="_blank">wmendmudancas.com.br</a><br>
+  🕐 Seg–Sáb 8h–18h · Dom 8h–14h<br><br>
+  <span style="font-size:.75rem;opacity:.5">© 2026 WMEND MUDANÇAS — TODOS OS DIREITOS RESERVADOS</span>
+</footer>
+
+<a href="https://wa.me/5521980253307" target="_blank" class="fab">💬</a>
+
+<script>
+const estados=["AC","AL","AM","AP","BA","CE","DF","ES","GO","MA","MG","MS","MT","PA","PB","PE","PI","PR","RJ","RN","RO","RR","RS","SC","SE","SP","TO"];
+const cidades={
+  RJ:["Rio de Janeiro","Niterói","São Gonçalo","Duque de Caxias","Nova Iguaçu","Belford Roxo","Petrópolis","Volta Redonda","Macaé","Campos dos Goytacazes","Angra dos Reis","Cabo Frio","Itaboraí","Magé","Maricá","Mesquita","Nilópolis","Queimados","São João de Meriti","Teresópolis"],
+  SP:["São Paulo","Guarulhos","Campinas","São Bernardo do Campo","Santo André","Osasco","Ribeirão Preto","Sorocaba","Santos","São José dos Campos","Mogi das Cruzes","Diadema","Jundiaí","Piracicaba","Bauru","São José do Rio Preto","Franca","Limeira"],
+  MG:["Belo Horizonte","Uberlândia","Contagem","Juiz de Fora","Betim","Montes Claros","Ribeirão das Neves","Uberaba","Governador Valadares","Ipatinga"],
+  PB:["João Pessoa","Campina Grande","Santa Rita","Patos","Bayeux","Sousa","Cajazeiras","Cabedelo","Guarabira","Mamanguape"],
+  PE:["Recife","Caruaru","Olinda","Paulista","Jaboatão dos Guararapes","Petrolina","Cabo de Santo Agostinho","Camaragibe","Garanhuns"],
+  BA:["Salvador","Feira de Santana","Vitória da Conquista","Camaçari","Itabuna","Juazeiro","Lauro de Freitas","Ilhéus","Jequié"],
+  CE:["Fortaleza","Caucaia","Juazeiro do Norte","Maracanaú","Sobral","Crato","Itapipoca","Maranguape"],
+  RS:["Porto Alegre","Caxias do Sul","Pelotas","Canoas","Santa Maria","Gravataí","Viamão","Novo Hamburgo","São Leopoldo"],
+  PR:["Curitiba","Londrina","Maringá","Ponta Grossa","Cascavel","São José dos Pinhais","Foz do Iguaçu","Colombo"],
+  SC:["Florianópolis","Joinville","Blumenau","São José","Criciúma","Chapecó","Itajaí","Jaraguá do Sul"],
+  GO:["Goiânia","Aparecida de Goiânia","Anápolis","Rio Verde","Luziânia","Águas Lindas de Goiás","Valparaíso de Goiás"],
+  DF:["Brasília","Ceilândia","Taguatinga","Samambaia","Planaltina","Águas Claras","Recanto das Emas","Gama"],
+  ES:["Vitória","Serra","Vila Velha","Cariacica","Cachoeiro de Itapemirim","Colatina","Linhares","São Mateus"],
+  MA:["São Luís","Imperatriz","São José de Ribamar","Timon","Caxias","Codó","Paço do Lumiar","Açailândia"],
+  PA:["Belém","Ananindeua","Santarém","Marabá","Castanhal","Parauapebas","Altamira","Abaetetuba"],
+  MT:["Cuiabá","Várzea Grande","Rondonópolis","Sinop","Tangará da Serra","Cáceres","Sorriso"],
+  MS:["Campo Grande","Dourados","Três Lagoas","Corumbá","Ponta Porã","Naviraí","Nova Andradina"],
+  PI:["Teresina","Parnaíba","Picos","Piripiri","Floriano","Campo Maior","Barras"],
+  RN:["Natal","Mossoró","Parnamirim","São Gonçalo do Amarante","Macaíba","Ceará-Mirim","Caicó"],
+  AL:["Maceió","Arapiraca","Rio Largo","Palmeira dos Índios","União dos Palmares","Penedo"],
+  SE:["Aracaju","Nossa Senhora do Socorro","Lagarto","Itabaiana","São Cristóvão","Estância"],
+  AC:["Rio Branco","Cruzeiro do Sul","Sena Madureira","Tarauacá","Feijó","Brasileia"],
+  AP:["Macapá","Santana","Laranjal do Jari","Oiapoque","Mazagão","Porto Grande"],
+  RO:["Porto Velho","Ji-Paraná","Ariquemes","Vilhena","Cacoal","Rolim de Moura"],
+  RR:["Boa Vista","Caracaraí","Rorainópolis","Alto Alegre","Mucajaí","Pacaraima"],
+  TO:["Palmas","Araguaína","Gurupi","Porto Nacional","Paraíso do Tocantins","Colinas do Tocantins"],
+  AM:["Manaus","Parintins","Itacoatiara","Manacapuru","Coari","Tefé","Tabatinga"]
+};
+
+function populaEstados(){
+  ['de-est','para-est'].forEach(id=>{
+    const s=document.getElementById(id);
+    estados.forEach(e=>{const o=document.createElement('option');o.value=e;o.textContent=e;s.appendChild(o)});
+  });
+}
+
+function loadCidades(p){
+  const est=document.getElementById(p+'-est').value;
+  const sel=document.getElementById(p+'-cid');
+  sel.innerHTML='<option value="">Selecione a cidade</option>';
+  if(est&&cidades[est]){
+    cidades[est].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});
+    sel.disabled=false;
+  } else {
+    sel.innerHTML='<option value="">Selecione primeiro o estado</option>';
+    sel.disabled=true;
+  }
+}
+
+function setToggle(gid,el){
+  document.getElementById(gid).querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+function setRadio(gid,el){
+  document.getElementById(gid).querySelectorAll('.rc').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+function getVal(gid){
+  const el=document.querySelector('#'+gid+' .on');
+  return el?el.textContent.trim():'—';
+}
+
+function togAcc(h){
+  const b=h.nextElementSibling;
+  const a=h.querySelector('.acc-arrow');
+  const open=b.style.display==='block';
+  b.style.display=open?'none':'block';
+  a.style.transform=open?'':'rotate(180deg)';
+}
+
+const itens={
+  sala:[{n:'Sofá 2 Lugares',v:1.0},{n:'Sofá 3 Lugares',v:1.5},{n:'Sofá 4 Lugares',v:2.0},{n:'Sofá em L',v:2.5},{n:'Poltrona',v:0.6},{n:'Mesa de Centro',v:0.3},{n:'Rack',v:0.8},{n:'Estante Grande',v:2.0},{n:'Estante Pequena',v:0.6},{n:'Aparador',v:0.5},{n:'Buffet',v:1.2},{n:'Cristaleira',v:0.8},{n:'TV 32-43 pol',v:0.5},{n:'TV 55-65 pol',v:1.2},{n:'Tapete Grande',v:0.5}],
+  quartos:[{n:'Cama Casal',v:1.8},{n:'Cama Queen',v:2.0},{n:'Cama King',v:2.2},{n:'Cama Solteiro',v:1.1},{n:'Cama Beliche',v:1.2},{n:'Berço',v:0.3},{n:'Colchão Casal',v:0.8},{n:'Colchão Solteiro',v:0.4},{n:'Guarda-Roupa 2 Portas',v:1.0},{n:'Guarda-Roupa 4 Portas',v:2.0},{n:'Guarda-Roupa 6 Portas',v:2.5},{n:'Cômoda',v:0.6},{n:'Criado-Mudo',v:0.2},{n:'Penteadeira',v:0.5},{n:'Sofá-Cama',v:1.2}],
+  cozinha:[{n:'Geladeira 1 Porta',v:0.8},{n:'Geladeira 2 Portas',v:1.2},{n:'Freezer',v:0.8},{n:'Fogão 4 Bocas',v:0.5},{n:'Fogão 6 Bocas',v:0.7},{n:'Micro-ondas',v:0.3},{n:'Máquina de Lavar',v:0.8},{n:'Secadora',v:0.6},{n:'Lava-louças',v:0.7},{n:'Mesa de Jantar',v:1.0},{n:'Cadeira',v:0.2},{n:'Armário de Cozinha',v:1.5}],
+  escritorio:[{n:'Mesa de Escritório',v:0.8},{n:'Cadeira de Escritório',v:0.5},{n:'Estante de Livros',v:1.5},{n:'Impressora',v:0.3},{n:'Computador (Torre)',v:0.2},{n:'Monitor',v:0.3},{n:'Arquivo / Fichário',v:0.6}],
+  caixas:[{n:'Caixa Pequena',v:0.05},{n:'Caixa Média',v:0.1},{n:'Caixa Grande',v:0.2},{n:'Saco de Roupa',v:0.1},{n:'Bag / Mala Grande',v:0.3}]
+};
+const qtds={};
+
+function buildItens(lista,cid){
+  const c=document.getElementById(cid);
+  lista.forEach((it,i)=>{
+    const k=cid+i;
+    qtds[k]={v:it.v,q:0,n:it.n};
+    const r=document.createElement('div');
+    r.className='item-row';
+    r.innerHTML=`<div><div class="item-name">${it.n}</div><div class="item-vol">${it.v.toFixed(1)} m³/un</div></div>
+    <div class="ctrl">
+      <button class="cb" onclick="chQ('${k}',-1)">−</button>
+      <span class="cnum" id="q-${k}">0</span>
+      <button class="cb" onclick="chQ('${k}',1)">+</button>
+    </div>`;
+    c.appendChild(r);
+  });
+}
+
+function chQ(k,d){
+  qtds[k].q=Math.max(0,qtds[k].q+d);
+  document.getElementById('q-'+k).textContent=qtds[k].q;
+  calcVol();
+}
+
+function calcVol(){
+  let t=0;
+  Object.values(qtds).forEach(x=>t+=x.v*x.q);
+  document.getElementById('vol').textContent=t.toFixed(1).replace('.',',')+' m³';
+}
+
+let outroIdx=0;
+function addOutro(){
+  const nome=document.getElementById('outro-nome').value.trim();
+  if(!nome)return;
+  const k='outro'+outroIdx++;
+  qtds[k]={v:0.5,q:0,n:nome};
+  const c=document.getElementById('c-outros');
+  const r=document.createElement('div');
+  r.className='item-row';
+  r.innerHTML=`<div><div class="item-name">${nome}</div><div class="item-vol">~0.5 m³/un</div></div>
+  <div class="ctrl">
+    <button class="cb" onclick="chQ('${k}',-1)">−</button>
+    <span class="cnum" id="q-${k}">0</span>
+    <button class="cb" onclick="chQ('${k}',1)">+</button>
+  </div>`;
+  c.appendChild(r);
+  document.getElementById('outro-nome').value='';
+  chQ(k,1);
+}
+
+function enviar(){
+  const nome=document.getElementById('nome').value.trim();
+  const ddd=document.getElementById('ddd').value.trim();
+  const num=document.getElementById('numero').value.trim();
+  if(!nome){alert('Por favor, informe seu nome.');return;}
+  if(!ddd||!num){alert('Por favor, informe seu WhatsApp.');return;}
+
+  let itensLista=[];
+  Object.values(qtds).forEach(x=>{if(x.q>0)itensLista.push(`  • ${x.n}: ${x.q}x`)});
+
+  const txt=`*Orçamento – WMEND Mudanças* 🚛\n\n`+
+    `📍 *DE:* ${document.getElementById('de-est').value||'—'} – ${document.getElementById('de-cid').value||'—'}, ${document.getElementById('de-bairro').value||'—'}, ${document.getElementById('de-rua').value||''} ${document.getElementById('de-num').value||''} (${getVal('tg-imovel-de')})\n`+
+    `🎯 *PARA:* ${document.getElementById('para-est').value||'—'} – ${document.getElementById('para-cid').value||'—'}, ${document.getElementById('para-bairro').value||'—'}, ${document.getElementById('para-rua').value||''} ${document.getElementById('para-num').value||''} (${getVal('tg-imovel-para')})\n\n`+
+    `🔧 *Serviço:* ${getVal('tg-servico')}\n`+
+    `📅 *Data:* ${document.getElementById('data').value||'A definir'} (Flexível: ${getVal('tg-flexivel')})\n`+
+    `📐 *Volume estimado:* ${document.getElementById('vol').textContent}\n\n`+
+    (itensLista.length?`📦 *Itens selecionados:*\n${itensLista.join('\n')}\n\n`:'')+
+    `🔧 *Desmontagem/Montagem:* ${getVal('tg-desmont')}\n`+
+    `📦 *Embalagem:* ${getVal('tg-embal')}\n\n`+
+    `👤 *Nome:* ${nome}\n`+
+    `📧 *E-mail:* ${document.getElementById('email').value||'—'}\n`+
+    `📱 *WhatsApp:* (${ddd}) ${num}`+
+    (document.getElementById('obs').value?`\n💬 *Obs:* ${document.getElementById('obs').value}`:'');
+
+  window.open('https://wa.me/5521980253307?text='+encodeURIComponent(txt),'_blank');
+}
+
+populaEstados();
+buildItens(itens.sala,'c-sala');
+buildItens(itens.quartos,'c-quartos');
+buildItens(itens.cozinha,'c-cozinha');
+buildItens(itens.escritorio,'c-escritorio');
+buildItens(itens.caixas,'c-caixas');
+</script>
+</body>
+</html>
