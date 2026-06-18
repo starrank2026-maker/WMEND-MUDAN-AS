@@ -7,34 +7,28 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',Arial,sans-serif;background:#f5f5f5;color:#222}
-
 nav{background:#04183c;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:999;border-bottom:3px solid #1a72e8}
 .nav-logo{display:flex;align-items:center;gap:10px}
 .nav-logo img{height:44px;object-fit:contain}
 .nav-brand{color:#fff;font-weight:900;font-size:15px;line-height:1.2}
 .nav-brand span{color:#7ab4f5;font-size:11px;font-weight:400;display:block}
 .nav-tel{color:#fff;font-size:14px;font-weight:700;text-decoration:none}
-.nav-tel:hover{color:#7ab4f5}
-
-.hero{position:relative;overflow:hidden;padding:48px 5% 36px;background:#04183c}
+.hero{position:relative;overflow:hidden;padding:48px 5% 36px;background:#04183c;min-height:340px}
 .hero-bg{position:absolute;inset:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.22}
-.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(4,24,60,.88),rgba(4,48,107,.75))}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.6}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(4,24,60,.5),rgba(4,48,107,.4))}
 .hero-inner{position:relative;z-index:1}
 .hero-tag{display:inline-block;background:rgba(26,114,232,.25);border:1px solid #1a72e8;color:#7ab4f5;padding:5px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
-.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);color:#fff;font-weight:900;line-height:1.2;margin-bottom:8px}
+.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);color:#fff;font-weight:900;line-height:1.2;margin-bottom:8px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
 .hero h1 span{color:#1a72e8}
-.hero-sub{color:#a8c0e8;font-size:.95rem;line-height:1.7;max-width:560px;margin-bottom:22px}
+.hero-sub{color:#e0eaff;font-size:.95rem;line-height:1.7;max-width:560px;margin-bottom:22px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
 .pills{display:flex;gap:8px;flex-wrap:wrap}
-.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;text-align:center}
-.pill strong{display:block;font-size:14px;color:#1a72e8}
-
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;text-align:center}
+.pill strong{display:block;font-size:14px;color:#7ab4f5}
 .container{max-width:640px;margin:0 auto;padding:0 16px 40px}
-
 .sec-head{background:#1a72e8;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;border-radius:8px 8px 0 0;margin-top:20px}
 .sec-head.green{background:#0b6e2e}
 .sec-body{background:#fff;padding:20px;border-radius:0 0 8px 8px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-
 .lbl{font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;margin-top:14px;display:block}
 .lbl:first-child{margin-top:0}
 input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #dde3ef;border-radius:8px;font-size:.93rem;font-family:inherit;background:#fafbfd;color:#222;transition:border-color .2s}
@@ -43,51 +37,46 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#1a72e8}
 .row2-tel{display:grid;grid-template-columns:90px 1fr;gap:10px}
 textarea{resize:vertical;min-height:90px}
 .hint{font-size:.78rem;color:#888;margin-top:4px}
-
 .tg{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .tb{display:flex;align-items:center;gap:7px;padding:10px 16px;border:1.5px solid #dde3ef;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:500;background:#fff;transition:all .2s;user-select:none}
 .tb .dot{width:14px;height:14px;border-radius:50%;border:2px solid #bbb;transition:all .2s;flex-shrink:0}
 .tb.on{border-color:#1a72e8;background:#eef4ff}
 .tb.on .dot{background:#1a72e8;border-color:#1a72e8}
-
 .rc{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1.5px solid #dde3ef;border-radius:8px;cursor:pointer;font-size:.93rem;font-weight:500;background:#fff;margin-top:8px;transition:all .2s;user-select:none}
 .rc .dot{width:16px;height:16px;border-radius:50%;border:2px solid #bbb;flex-shrink:0;transition:all .2s}
 .rc.on{border-color:#1a72e8;background:#eef4ff;color:#1a72e8;font-weight:700}
 .rc.on .dot{background:#1a72e8;border-color:#1a72e8}
-
+.elev-box{display:none;margin-top:14px;background:#f0f6ff;border:1.5px solid #1a72e8;border-radius:8px;padding:14px}
+.elev-box.show{display:block}
+.elev-box .lbl{margin-top:0;color:#1a72e8}
 .vol-bar{background:#04183c;color:#fff;padding:14px 20px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-top:20px}
 .vol-bar .vl{font-size:.85rem;color:#a8c0e8}
 .vol-bar .vl strong{display:block;font-size:1rem;color:#fff}
 .vol-badge{background:#1a72e8;color:#fff;padding:8px 16px;border-radius:20px;font-weight:900;font-size:1.1rem}
-
-.acc{border:1.5px solid #dde3ef;border-radius:8px;margin-top:10px;overflow:hidden}
-.acc-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;cursor:pointer;background:#fff;font-weight:700;font-size:.97rem;transition:background .2s}
+.acc{border:1.5px solid #e0e8f5;border-radius:10px;margin-top:10px;overflow:hidden;background:#fff}
+.acc-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;cursor:pointer;background:#fff;font-weight:700;font-size:1rem;transition:background .2s;color:#222}
 .acc-h:hover{background:#f5f8ff}
-.acc-arrow{color:#888;font-size:.8rem;transition:transform .3s}
-.acc-b{display:none;border-top:1px solid #eee}
-
-.item-row{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #f0f0f0}
+.acc-icon{font-size:1.3rem;margin-right:6px}
+.acc-arrow{color:#1a72e8;font-size:1rem;transition:transform .3s}
+.acc-b{display:none;border-top:1px solid #eef2fb}
+.item-row{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;border-bottom:1px solid #f5f5f5}
 .item-row:last-child{border-bottom:none}
-.item-name{font-size:.9rem;font-weight:600}
-.item-vol{font-size:.75rem;color:#888}
-.ctrl{display:flex;align-items:center;gap:8px}
-.cb{width:30px;height:30px;border-radius:50%;border:1.5px solid #ddd;background:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;transition:all .2s;flex-shrink:0}
-.cb:hover{border-color:#1a72e8;color:#1a72e8}
-.cnum{min-width:24px;text-align:center;font-weight:700;font-size:.95rem}
-
-.add-row{display:flex;gap:8px;margin:12px 18px}
-.add-row input{flex:1;padding:10px 12px;border:1.5px solid #ddd;border-radius:8px;font-size:.88rem}
-.add-row button{background:#1a72e8;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:.88rem;white-space:nowrap}
-
+.item-name{font-size:.92rem;font-weight:600;color:#222}
+.item-vol{font-size:.75rem;color:#999;margin-top:2px}
+.ctrl{display:flex;align-items:center;gap:10px}
+.cb{width:32px;height:32px;border-radius:50%;border:1.5px solid #dde3ef;background:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1a72e8;transition:all .2s;flex-shrink:0}
+.cb:hover{border-color:#1a72e8;background:#eef4ff}
+.cnum{min-width:28px;text-align:center;font-weight:800;font-size:1rem;color:#222}
+.add-row{display:flex;gap:8px;margin:14px 20px}
+.add-row input{flex:1;padding:10px 12px;border:1.5px solid #ddd;border-radius:8px;font-size:.9rem}
+.add-row button{background:#1a72e8;color:#fff;border:none;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:.9rem;white-space:nowrap}
 .wpp-box{background:#fff;border-radius:12px;padding:24px 20px;margin-top:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .wpp-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(135deg,#25d366,#128c4a);color:#fff;padding:18px;border:none;border-radius:12px;font-size:1rem;font-weight:900;cursor:pointer;letter-spacing:.3px;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(37,211,102,.35)}
 .wpp-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.45)}
 .wpp-info{margin-top:10px;color:#888;font-size:.8rem;line-height:1.6}
-
 .dica{background:#fffbe6;border:1.5px solid #f0c040;border-radius:10px;padding:16px 18px;margin-top:16px;display:flex;gap:12px;align-items:flex-start}
 .dica p{font-size:.88rem;color:#665500;line-height:1.6}
 .dica p strong{display:block;margin-bottom:2px;color:#444}
-
 .dep-sec{padding:40px 5%;background:#04183c}
 .dep-tag{color:#7ab4f5;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
 .dep-sec h2{color:#fff;font-size:1.6rem;font-weight:900;margin-bottom:24px}
@@ -99,14 +88,10 @@ textarea{resize:vertical;min-height:90px}
 .dep-time{color:#7a9ed0;font-size:.75rem}
 .dep-stars{color:#f5c518;font-size:.9rem;margin-bottom:8px}
 .dep-text{color:#ccd6f0;font-size:.88rem;line-height:1.7;font-style:italic}
-
 footer{background:#050d1a;color:#7a9ed0;padding:28px 5%;font-size:.82rem;line-height:2;text-align:center}
 footer strong{color:#fff}
 footer a{color:#1a72e8;text-decoration:none}
-
 .fab{position:fixed;bottom:20px;right:20px;background:#25d366;color:#fff;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,.5);z-index:9999;transition:transform .2s}
-.fab:hover{transform:scale(1.1)}
-
 @media(max-width:480px){.row2{grid-template-columns:1fr 70px}}
 </style>
 </head>
@@ -114,7 +99,7 @@ footer a{color:#1a72e8;text-decoration:none}
 
 <nav>
   <div class="nav-logo">
-    <img src="01.png" alt="WMEND Mudanças">
+    <img src="01.png" alt="WMEND">
     <div class="nav-brand">WMEND MUDANÇAS<span>Qualidade, Excelência e Rapidez</span></div>
   </div>
   <a href="tel:+5521980253307" class="nav-tel">📲 (21) 98025-3307</a>
@@ -153,8 +138,15 @@ footer a{color:#1a72e8;text-decoration:none}
     </div>
     <label class="lbl">Tipo de imóvel</label>
     <div class="tg" id="tg-imovel-de">
-      <div class="tb on" onclick="setToggle('tg-imovel-de',this)"><div class="dot"></div>🏠 Casa</div>
-      <div class="tb" onclick="setToggle('tg-imovel-de',this)"><div class="dot"></div>🏢 Apartamento</div>
+      <div class="tb on" onclick="setToggle('tg-imovel-de',this);checkApto('de')"><div class="dot"></div>🏠 Casa</div>
+      <div class="tb" onclick="setToggle('tg-imovel-de',this);checkApto('de')"><div class="dot"></div>🏢 Apartamento</div>
+    </div>
+    <div class="elev-box" id="elev-de">
+      <label class="lbl">🛗 Possui elevador?</label>
+      <div class="tg" id="tg-elev-de">
+        <div class="tb on" onclick="setToggle('tg-elev-de',this)"><div class="dot"></div>✅ Sim</div>
+        <div class="tb" onclick="setToggle('tg-elev-de',this)"><div class="dot"></div>❌ Não (escada)</div>
+      </div>
     </div>
   </div>
 
@@ -174,8 +166,15 @@ footer a{color:#1a72e8;text-decoration:none}
     </div>
     <label class="lbl">Tipo de imóvel</label>
     <div class="tg" id="tg-imovel-para">
-      <div class="tb on" onclick="setToggle('tg-imovel-para',this)"><div class="dot"></div>🏠 Casa</div>
-      <div class="tb" onclick="setToggle('tg-imovel-para',this)"><div class="dot"></div>🏢 Apartamento</div>
+      <div class="tb on" onclick="setToggle('tg-imovel-para',this);checkApto('para')"><div class="dot"></div>🏠 Casa</div>
+      <div class="tb" onclick="setToggle('tg-imovel-para',this);checkApto('para')"><div class="dot"></div>🏢 Apartamento</div>
+    </div>
+    <div class="elev-box" id="elev-para">
+      <label class="lbl">🛗 Possui elevador?</label>
+      <div class="tg" id="tg-elev-para">
+        <div class="tb on" onclick="setToggle('tg-elev-para',this)"><div class="dot"></div>✅ Sim</div>
+        <div class="tb" onclick="setToggle('tg-elev-para',this)"><div class="dot"></div>❌ Não (escada)</div>
+      </div>
     </div>
   </div>
 
@@ -207,27 +206,27 @@ footer a{color:#1a72e8;text-decoration:none}
   </div>
 
   <div class="acc">
-    <div class="acc-h" onclick="togAcc(this)"><span>🛋️ Sala de Estar</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-h" onclick="togAcc(this)"><span><span class="acc-icon">🛋️</span>Sala de Estar</span><span class="acc-arrow">▼</span></div>
     <div class="acc-b" id="c-sala"></div>
   </div>
   <div class="acc">
-    <div class="acc-h" onclick="togAcc(this)"><span>🛏️ Quartos</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-h" onclick="togAcc(this)"><span><span class="acc-icon">🛏️</span>Quartos</span><span class="acc-arrow">▼</span></div>
     <div class="acc-b" id="c-quartos"></div>
   </div>
   <div class="acc">
-    <div class="acc-h" onclick="togAcc(this)"><span>🍳 Cozinha e Área de Serviço</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-h" onclick="togAcc(this)"><span><span class="acc-icon">🍳</span>Cozinha e Área de Serviço</span><span class="acc-arrow">▼</span></div>
     <div class="acc-b" id="c-cozinha"></div>
   </div>
   <div class="acc">
-    <div class="acc-h" onclick="togAcc(this)"><span>💼 Escritório</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-h" onclick="togAcc(this)"><span><span class="acc-icon">💼</span>Escritório</span><span class="acc-arrow">▼</span></div>
     <div class="acc-b" id="c-escritorio"></div>
   </div>
   <div class="acc">
-    <div class="acc-h" onclick="togAcc(this)"><span>📦 Caixas e Volumes</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-h" onclick="togAcc(this)"><span><span class="acc-icon">📦</span>Caixas e Volumes</span><span class="acc-arrow">▼</span></div>
     <div class="acc-b" id="c-caixas"></div>
   </div>
   <div class="acc">
-    <div class="acc-h" onclick="togAcc(this)"><span>➕ Outros Itens</span><span class="acc-arrow">▼</span></div>
+    <div class="acc-h" onclick="togAcc(this)"><span><span class="acc-icon">➕</span>Outros Itens</span><span class="acc-arrow">▼</span></div>
     <div class="acc-b">
       <div class="add-row">
         <input type="text" id="outro-nome" placeholder="Nome do item">
@@ -269,7 +268,7 @@ footer a{color:#1a72e8;text-decoration:none}
 
   <div class="dica">
     <span style="font-size:1.6rem">📸</span>
-    <p><strong>Dica: envie fotos pelo WhatsApp!</strong>Após solicitar, mande fotos e vídeos dos seus móveis na conversa. Isso agiliza muito o orçamento! 😊</p>
+    <p><strong>Dica: envie fotos pelo WhatsApp!</strong> Após solicitar, mande fotos e vídeos dos seus móveis na conversa. Isso agiliza muito o orçamento! 😊</p>
   </div>
 
   <div class="wpp-box">
@@ -291,12 +290,12 @@ footer a{color:#1a72e8;text-decoration:none}
     <div class="dep-card">
       <div class="dep-top"><div class="dep-av">R</div><div><div class="dep-name">Regina Guedes</div><div class="dep-route">Rio de Janeiro ▶ João Pessoa · PB</div><div class="dep-time">Há 4 horas · Google</div></div></div>
       <div class="dep-stars">★★★★★</div>
-      <div class="dep-text">"Super recomendado, pontualidade, responsabilidade e compromisso com prazos de retirada e entrega. Minhas encomendas chegaram perfeitas e no prazo. Mais uma vez, obrigada pelo compromisso com o cliente."</div>
+      <div class="dep-text">"Super recomendado, pontualidade, responsabilidade e compromisso com prazos de retirada e entrega. Minhas encomendas chegaram perfeitas e no prazo. Obrigada pelo compromisso com o cliente."</div>
     </div>
     <div class="dep-card">
       <div class="dep-top"><div class="dep-av">L</div><div><div class="dep-name">Luciana Souza</div><div class="dep-route">Rio de Janeiro · RJ</div><div class="dep-time">Há 32 minutos · Google · 3 avaliações</div></div></div>
       <div class="dep-stars">★★★★★</div>
-      <div class="dep-text">"Como sempre, serviço prestado com excelência. Já contratei diversas vezes, indiquei para familiares e amigos. Recomendo. Atendimento pontual, de confiança e cuidadoso."</div>
+      <div class="dep-text">"Como sempre, serviço prestado com excelência. Já contratei diversas vezes, indiquei para familiares e amigos. Atendimento pontual, de confiança e cuidadoso."</div>
     </div>
     <div class="dep-card">
       <div class="dep-top"><div class="dep-av">D</div><div><div class="dep-name">Davi Lima</div><div class="dep-route">Rio de Janeiro · RJ</div><div class="dep-time">Há 28 minutos · Google</div></div></div>
@@ -325,134 +324,25 @@ footer a{color:#1a72e8;text-decoration:none}
 
 <script>
 const estados=["AC","AL","AM","AP","BA","CE","DF","ES","GO","MA","MG","MS","MT","PA","PB","PE","PI","PR","RJ","RN","RO","RR","RS","SC","SE","SP","TO"];
-const cidades={
-  RJ:["Rio de Janeiro","Niterói","São Gonçalo","Duque de Caxias","Nova Iguaçu","Belford Roxo","Petrópolis","Volta Redonda","Macaé","Campos dos Goytacazes","Angra dos Reis","Cabo Frio","Itaboraí","Magé","Maricá","Mesquita","Nilópolis","Queimados","São João de Meriti","Teresópolis"],
-  SP:["São Paulo","Guarulhos","Campinas","São Bernardo do Campo","Santo André","Osasco","Ribeirão Preto","Sorocaba","Santos","São José dos Campos","Mogi das Cruzes","Diadema","Jundiaí","Piracicaba","Bauru","São José do Rio Preto","Franca","Limeira"],
-  MG:["Belo Horizonte","Uberlândia","Contagem","Juiz de Fora","Betim","Montes Claros","Ribeirão das Neves","Uberaba","Governador Valadares","Ipatinga"],
-  PB:["João Pessoa","Campina Grande","Santa Rita","Patos","Bayeux","Sousa","Cajazeiras","Cabedelo","Guarabira","Mamanguape"],
-  PE:["Recife","Caruaru","Olinda","Paulista","Jaboatão dos Guararapes","Petrolina","Cabo de Santo Agostinho","Camaragibe","Garanhuns"],
-  BA:["Salvador","Feira de Santana","Vitória da Conquista","Camaçari","Itabuna","Juazeiro","Lauro de Freitas","Ilhéus","Jequié"],
-  CE:["Fortaleza","Caucaia","Juazeiro do Norte","Maracanaú","Sobral","Crato","Itapipoca","Maranguape"],
-  RS:["Porto Alegre","Caxias do Sul","Pelotas","Canoas","Santa Maria","Gravataí","Viamão","Novo Hamburgo","São Leopoldo"],
-  PR:["Curitiba","Londrina","Maringá","Ponta Grossa","Cascavel","São José dos Pinhais","Foz do Iguaçu","Colombo"],
-  SC:["Florianópolis","Joinville","Blumenau","São José","Criciúma","Chapecó","Itajaí","Jaraguá do Sul"],
-  GO:["Goiânia","Aparecida de Goiânia","Anápolis","Rio Verde","Luziânia","Águas Lindas de Goiás","Valparaíso de Goiás"],
-  DF:["Brasília","Ceilândia","Taguatinga","Samambaia","Planaltina","Águas Claras","Recanto das Emas","Gama"],
-  ES:["Vitória","Serra","Vila Velha","Cariacica","Cachoeiro de Itapemirim","Colatina","Linhares","São Mateus"],
-  MA:["São Luís","Imperatriz","São José de Ribamar","Timon","Caxias","Codó","Paço do Lumiar","Açailândia"],
-  PA:["Belém","Ananindeua","Santarém","Marabá","Castanhal","Parauapebas","Altamira","Abaetetuba"],
-  MT:["Cuiabá","Várzea Grande","Rondonópolis","Sinop","Tangará da Serra","Cáceres","Sorriso"],
-  MS:["Campo Grande","Dourados","Três Lagoas","Corumbá","Ponta Porã","Naviraí","Nova Andradina"],
-  PI:["Teresina","Parnaíba","Picos","Piripiri","Floriano","Campo Maior","Barras"],
-  RN:["Natal","Mossoró","Parnamirim","São Gonçalo do Amarante","Macaíba","Ceará-Mirim","Caicó"],
-  AL:["Maceió","Arapiraca","Rio Largo","Palmeira dos Índios","União dos Palmares","Penedo"],
-  SE:["Aracaju","Nossa Senhora do Socorro","Lagarto","Itabaiana","São Cristóvão","Estância"],
-  AC:["Rio Branco","Cruzeiro do Sul","Sena Madureira","Tarauacá","Feijó","Brasileia"],
-  AP:["Macapá","Santana","Laranjal do Jari","Oiapoque","Mazagão","Porto Grande"],
-  RO:["Porto Velho","Ji-Paraná","Ariquemes","Vilhena","Cacoal","Rolim de Moura"],
-  RR:["Boa Vista","Caracaraí","Rorainópolis","Alto Alegre","Mucajaí","Pacaraima"],
-  TO:["Palmas","Araguaína","Gurupi","Porto Nacional","Paraíso do Tocantins","Colinas do Tocantins"],
-  AM:["Manaus","Parintins","Itacoatiara","Manacapuru","Coari","Tefé","Tabatinga"]
-};
+const cidades={RJ:["Rio de Janeiro","Niterói","São Gonçalo","Duque de Caxias","Nova Iguaçu","Belford Roxo","Petrópolis","Volta Redonda","Macaé","Campos dos Goytacazes","Angra dos Reis","Cabo Frio","Itaboraí","Magé","Maricá","Mesquita","Nilópolis","Queimados","São João de Meriti","Teresópolis"],SP:["São Paulo","Guarulhos","Campinas","São Bernardo do Campo","Santo André","Osasco","Ribeirão Preto","Sorocaba","Santos","São José dos Campos","Mogi das Cruzes","Diadema","Jundiaí","Piracicaba","Bauru","São José do Rio Preto","Franca","Limeira"],MG:["Belo Horizonte","Uberlândia","Contagem","Juiz de Fora","Betim","Montes Claros","Ribeirão das Neves","Uberaba","Governador Valadares","Ipatinga"],PB:["João Pessoa","Campina Grande","Santa Rita","Patos","Bayeux","Sousa","Cajazeiras","Cabedelo","Guarabira","Mamanguape"],PE:["Recife","Caruaru","Olinda","Paulista","Jaboatão dos Guararapes","Petrolina","Cabo de Santo Agostinho","Camaragibe","Garanhuns"],BA:["Salvador","Feira de Santana","Vitória da Conquista","Camaçari","Itabuna","Juazeiro","Lauro de Freitas","Ilhéus","Jequié"],CE:["Fortaleza","Caucaia","Juazeiro do Norte","Maracanaú","Sobral","Crato","Itapipoca","Maranguape"],RS:["Porto Alegre","Caxias do Sul","Pelotas","Canoas","Santa Maria","Gravataí","Viamão","Novo Hamburgo","São Leopoldo"],PR:["Curitiba","Londrina","Maringá","Ponta Grossa","Cascavel","São José dos Pinhais","Foz do Iguaçu","Colombo"],SC:["Florianópolis","Joinville","Blumenau","São José","Criciúma","Chapecó","Itajaí","Jaraguá do Sul"],GO:["Goiânia","Aparecida de Goiânia","Anápolis","Rio Verde","Luziânia","Águas Lindas de Goiás","Valparaíso de Goiás"],DF:["Brasília","Ceilândia","Taguatinga","Samambaia","Planaltina","Águas Claras","Recanto das Emas","Gama"],ES:["Vitória","Serra","Vila Velha","Cariacica","Cachoeiro de Itapemirim","Colatina","Linhares","São Mateus"],MA:["São Luís","Imperatriz","São José de Ribamar","Timon","Caxias","Codó","Paço do Lumiar","Açailândia"],PA:["Belém","Ananindeua","Santarém","Marabá","Castanhal","Parauapebas","Altamira","Abaetetuba"],MT:["Cuiabá","Várzea Grande","Rondonópolis","Sinop","Tangará da Serra","Cáceres","Sorriso"],MS:["Campo Grande","Dourados","Três Lagoas","Corumbá","Ponta Porã","Naviraí","Nova Andradina"],PI:["Teresina","Parnaíba","Picos","Piripiri","Floriano","Campo Maior","Barras"],RN:["Natal","Mossoró","Parnamirim","São Gonçalo do Amarante","Macaíba","Ceará-Mirim","Caicó"],AL:["Maceió","Arapiraca","Rio Largo","Palmeira dos Índios","União dos Palmares","Penedo"],SE:["Aracaju","Nossa Senhora do Socorro","Lagarto","Itabaiana","São Cristóvão","Estância"],AC:["Rio Branco","Cruzeiro do Sul","Sena Madureira","Tarauacá","Feijó","Brasileia"],AP:["Macapá","Santana","Laranjal do Jari","Oiapoque","Mazagão","Porto Grande"],RO:["Porto Velho","Ji-Paraná","Ariquemes","Vilhena","Cacoal","Rolim de Moura"],RR:["Boa Vista","Caracaraí","Rorainópolis","Alto Alegre","Mucajaí","Pacaraima"],TO:["Palmas","Araguaína","Gurupi","Porto Nacional","Paraíso do Tocantins","Colinas do Tocantins"],AM:["Manaus","Parintins","Itacoatiara","Manacapuru","Coari","Tefé","Tabatinga"]};
 
-function populaEstados(){
-  ['de-est','para-est'].forEach(id=>{
-    const s=document.getElementById(id);
-    estados.forEach(e=>{const o=document.createElement('option');o.value=e;o.textContent=e;s.appendChild(o)});
-  });
-}
+function populaEstados(){['de-est','para-est'].forEach(id=>{const s=document.getElementById(id);estados.forEach(e=>{const o=document.createElement('option');o.value=e;o.textContent=e;s.appendChild(o)});})}
+function loadCidades(p){const est=document.getElementById(p+'-est').value;const sel=document.getElementById(p+'-cid');sel.innerHTML='<option value="">Selecione a cidade</option>';if(est&&cidades[est]){cidades[est].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});sel.disabled=false;}else{sel.innerHTML='<option value="">Selecione primeiro o estado</option>';sel.disabled=true;}}
+function setToggle(gid,el){document.getElementById(gid).querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
+function setRadio(gid,el){document.getElementById(gid).querySelectorAll('.rc').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
+function getVal(gid){const el=document.querySelector('#'+gid+' .on');return el?el.textContent.trim():'—';}
+function checkApto(p){const sel=document.querySelector('#tg-imovel-'+p+' .on');const box=document.getElementById('elev-'+p);box.classList.toggle('show',sel&&sel.textContent.includes('Apartamento'));}
+function togAcc(h){const b=h.nextElementSibling;const a=h.querySelector('.acc-arrow');const open=b.style.display==='block';b.style.display=open?'none':'block';a.style.transform=open?'':'rotate(180deg)';}
 
-function loadCidades(p){
-  const est=document.getElementById(p+'-est').value;
-  const sel=document.getElementById(p+'-cid');
-  sel.innerHTML='<option value="">Selecione a cidade</option>';
-  if(est&&cidades[est]){
-    cidades[est].forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});
-    sel.disabled=false;
-  } else {
-    sel.innerHTML='<option value="">Selecione primeiro o estado</option>';
-    sel.disabled=true;
-  }
-}
-
-function setToggle(gid,el){
-  document.getElementById(gid).querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
-  el.classList.add('on');
-}
-function setRadio(gid,el){
-  document.getElementById(gid).querySelectorAll('.rc').forEach(b=>b.classList.remove('on'));
-  el.classList.add('on');
-}
-function getVal(gid){
-  const el=document.querySelector('#'+gid+' .on');
-  return el?el.textContent.trim():'—';
-}
-
-function togAcc(h){
-  const b=h.nextElementSibling;
-  const a=h.querySelector('.acc-arrow');
-  const open=b.style.display==='block';
-  b.style.display=open?'none':'block';
-  a.style.transform=open?'':'rotate(180deg)';
-}
-
-const itens={
-  sala:[{n:'Sofá 2 Lugares',v:1.0},{n:'Sofá 3 Lugares',v:1.5},{n:'Sofá 4 Lugares',v:2.0},{n:'Sofá em L',v:2.5},{n:'Poltrona',v:0.6},{n:'Mesa de Centro',v:0.3},{n:'Rack',v:0.8},{n:'Estante Grande',v:2.0},{n:'Estante Pequena',v:0.6},{n:'Aparador',v:0.5},{n:'Buffet',v:1.2},{n:'Cristaleira',v:0.8},{n:'TV 32-43 pol',v:0.5},{n:'TV 55-65 pol',v:1.2},{n:'Tapete Grande',v:0.5}],
-  quartos:[{n:'Cama Casal',v:1.8},{n:'Cama Queen',v:2.0},{n:'Cama King',v:2.2},{n:'Cama Solteiro',v:1.1},{n:'Cama Beliche',v:1.2},{n:'Berço',v:0.3},{n:'Colchão Casal',v:0.8},{n:'Colchão Solteiro',v:0.4},{n:'Guarda-Roupa 2 Portas',v:1.0},{n:'Guarda-Roupa 4 Portas',v:2.0},{n:'Guarda-Roupa 6 Portas',v:2.5},{n:'Cômoda',v:0.6},{n:'Criado-Mudo',v:0.2},{n:'Penteadeira',v:0.5},{n:'Sofá-Cama',v:1.2}],
-  cozinha:[{n:'Geladeira 1 Porta',v:0.8},{n:'Geladeira 2 Portas',v:1.2},{n:'Freezer',v:0.8},{n:'Fogão 4 Bocas',v:0.5},{n:'Fogão 6 Bocas',v:0.7},{n:'Micro-ondas',v:0.3},{n:'Máquina de Lavar',v:0.8},{n:'Secadora',v:0.6},{n:'Lava-louças',v:0.7},{n:'Mesa de Jantar',v:1.0},{n:'Cadeira',v:0.2},{n:'Armário de Cozinha',v:1.5}],
-  escritorio:[{n:'Mesa de Escritório',v:0.8},{n:'Cadeira de Escritório',v:0.5},{n:'Estante de Livros',v:1.5},{n:'Impressora',v:0.3},{n:'Computador (Torre)',v:0.2},{n:'Monitor',v:0.3},{n:'Arquivo / Fichário',v:0.6}],
-  caixas:[{n:'Caixa Pequena',v:0.05},{n:'Caixa Média',v:0.1},{n:'Caixa Grande',v:0.2},{n:'Saco de Roupa',v:0.1},{n:'Bag / Mala Grande',v:0.3}]
-};
+const itens={sala:[{n:'Sofá 2 Lugares',v:1.0},{n:'Sofá 3 Lugares',v:1.5},{n:'Sofá 4 Lugares',v:2.0},{n:'Sofá em L',v:2.5},{n:'Poltrona',v:0.6},{n:'Mesa de Centro',v:0.3},{n:'Rack',v:0.8},{n:'Estante Grande',v:2.0},{n:'Estante Pequena',v:0.6},{n:'Aparador',v:0.5},{n:'Buffet',v:1.2},{n:'Cristaleira',v:0.8},{n:'TV 32-43 pol',v:0.5},{n:'TV 55-65 pol',v:1.2},{n:'Tapete Grande',v:0.5}],quartos:[{n:'Cama Casal',v:1.8},{n:'Cama Queen',v:2.0},{n:'Cama King',v:2.2},{n:'Cama Solteiro',v:1.1},{n:'Cama Beliche',v:1.2},{n:'Berço',v:0.3},{n:'Colchão Casal',v:0.8},{n:'Colchão Solteiro',v:0.4},{n:'Guarda-Roupa 2 Portas',v:1.0},{n:'Guarda-Roupa 4 Portas',v:2.0},{n:'Guarda-Roupa 6 Portas',v:2.5},{n:'Cômoda',v:0.6},{n:'Criado-Mudo',v:0.2},{n:'Penteadeira',v:0.5},{n:'Sofá-Cama',v:1.2}],cozinha:[{n:'Geladeira 1 Porta',v:0.8},{n:'Geladeira 2 Portas',v:1.2},{n:'Freezer',v:0.8},{n:'Fogão 4 Bocas',v:0.5},{n:'Fogão 6 Bocas',v:0.7},{n:'Micro-ondas',v:0.3},{n:'Máquina de Lavar',v:0.8},{n:'Secadora',v:0.6},{n:'Lava-louças',v:0.7},{n:'Mesa de Jantar',v:1.0},{n:'Cadeira',v:0.2},{n:'Armário de Cozinha',v:1.5}],escritorio:[{n:'Mesa de Escritório',v:0.8},{n:'Cadeira de Escritório',v:0.5},{n:'Estante de Livros',v:1.5},{n:'Impressora',v:0.3},{n:'Computador (Torre)',v:0.2},{n:'Monitor',v:0.3},{n:'Arquivo / Fichário',v:0.6}],caixas:[{n:'Caixa Pequena',v:0.05},{n:'Caixa Média',v:0.1},{n:'Caixa Grande',v:0.2},{n:'Saco de Roupa',v:0.1},{n:'Bag / Mala Grande',v:0.3}]};
 const qtds={};
 
-function buildItens(lista,cid){
-  const c=document.getElementById(cid);
-  lista.forEach((it,i)=>{
-    const k=cid+i;
-    qtds[k]={v:it.v,q:0,n:it.n};
-    const r=document.createElement('div');
-    r.className='item-row';
-    r.innerHTML=`<div><div class="item-name">${it.n}</div><div class="item-vol">${it.v.toFixed(1)} m³/un</div></div>
-    <div class="ctrl">
-      <button class="cb" onclick="chQ('${k}',-1)">−</button>
-      <span class="cnum" id="q-${k}">0</span>
-      <button class="cb" onclick="chQ('${k}',1)">+</button>
-    </div>`;
-    c.appendChild(r);
-  });
-}
-
-function chQ(k,d){
-  qtds[k].q=Math.max(0,qtds[k].q+d);
-  document.getElementById('q-'+k).textContent=qtds[k].q;
-  calcVol();
-}
-
-function calcVol(){
-  let t=0;
-  Object.values(qtds).forEach(x=>t+=x.v*x.q);
-  document.getElementById('vol').textContent=t.toFixed(1).replace('.',',')+' m³';
-}
+function buildItens(lista,cid){const c=document.getElementById(cid);lista.forEach((it,i)=>{const k=cid+i;qtds[k]={v:it.v,q:0,n:it.n};const r=document.createElement('div');r.className='item-row';r.innerHTML=`<div><div class="item-name">${it.n}</div><div class="item-vol">${it.v.toFixed(1)} m³/un</div></div><div class="ctrl"><button class="cb" onclick="chQ('${k}',-1)">−</button><span class="cnum" id="q-${k}">0</span><button class="cb" onclick="chQ('${k}',1)">+</button></div>`;c.appendChild(r);});}
+function chQ(k,d){qtds[k].q=Math.max(0,qtds[k].q+d);document.getElementById('q-'+k).textContent=qtds[k].q;calcVol();}
+function calcVol(){let t=0;Object.values(qtds).forEach(x=>t+=x.v*x.q);document.getElementById('vol').textContent=t.toFixed(1).replace('.',',')+' m³';}
 
 let outroIdx=0;
-function addOutro(){
-  const nome=document.getElementById('outro-nome').value.trim();
-  if(!nome)return;
-  const k='outro'+outroIdx++;
-  qtds[k]={v:0.5,q:0,n:nome};
-  const c=document.getElementById('c-outros');
-  const r=document.createElement('div');
-  r.className='item-row';
-  r.innerHTML=`<div><div class="item-name">${nome}</div><div class="item-vol">~0.5 m³/un</div></div>
-  <div class="ctrl">
-    <button class="cb" onclick="chQ('${k}',-1)">−</button>
-    <span class="cnum" id="q-${k}">0</span>
-    <button class="cb" onclick="chQ('${k}',1)">+</button>
-  </div>`;
-  c.appendChild(r);
-  document.getElementById('outro-nome').value='';
-  chQ(k,1);
-}
+function addOutro(){const nome=document.getElementById('outro-nome').value.trim();if(!nome)return;const k='outro'+outroIdx++;qtds[k]={v:0.5,q:0,n:nome};const c=document.getElementById('c-outros');const r=document.createElement('div');r.className='item-row';r.innerHTML=`<div><div class="item-name">${nome}</div><div class="item-vol">~0.5 m³/un</div></div><div class="ctrl"><button class="cb" onclick="chQ('${k}',-1)">−</button><span class="cnum" id="q-${k}">0</span><button class="cb" onclick="chQ('${k}',1)">+</button></div>`;c.appendChild(r);document.getElementById('outro-nome').value='';chQ(k,1);}
 
 function enviar(){
   const nome=document.getElementById('nome').value.trim();
@@ -460,24 +350,25 @@ function enviar(){
   const num=document.getElementById('numero').value.trim();
   if(!nome){alert('Por favor, informe seu nome.');return;}
   if(!ddd||!num){alert('Por favor, informe seu WhatsApp.');return;}
-
+  const iDe=getVal('tg-imovel-de');
+  const iPara=getVal('tg-imovel-para');
+  const eDe=iDe.includes('Apartamento')?` | Elevador: ${getVal('tg-elev-de')}`:'';
+  const ePara=iPara.includes('Apartamento')?` | Elevador: ${getVal('tg-elev-para')}`:'';
   let itensLista=[];
-  Object.values(qtds).forEach(x=>{if(x.q>0)itensLista.push(`  • ${x.n}: ${x.q}x`)});
-
+  Object.values(qtds).forEach(x=>{if(x.q>0)itensLista.push(`  • ${x.n}: ${x.q}x`);});
   const txt=`*Orçamento – WMEND Mudanças* 🚛\n\n`+
-    `📍 *DE:* ${document.getElementById('de-est').value||'—'} – ${document.getElementById('de-cid').value||'—'}, ${document.getElementById('de-bairro').value||'—'}, ${document.getElementById('de-rua').value||''} ${document.getElementById('de-num').value||''} (${getVal('tg-imovel-de')})\n`+
-    `🎯 *PARA:* ${document.getElementById('para-est').value||'—'} – ${document.getElementById('para-cid').value||'—'}, ${document.getElementById('para-bairro').value||'—'}, ${document.getElementById('para-rua').value||''} ${document.getElementById('para-num').value||''} (${getVal('tg-imovel-para')})\n\n`+
+    `📍 *DE:* ${document.getElementById('de-est').value||'—'} – ${document.getElementById('de-cid').value||'—'}, ${document.getElementById('de-bairro').value||'—'}, ${document.getElementById('de-rua').value||''} ${document.getElementById('de-num').value||''} (${iDe}${eDe})\n`+
+    `🎯 *PARA:* ${document.getElementById('para-est').value||'—'} – ${document.getElementById('para-cid').value||'—'}, ${document.getElementById('para-bairro').value||'—'}, ${document.getElementById('para-rua').value||''} ${document.getElementById('para-num').value||''} (${iPara}${ePara})\n\n`+
     `🔧 *Serviço:* ${getVal('tg-servico')}\n`+
     `📅 *Data:* ${document.getElementById('data').value||'A definir'} (Flexível: ${getVal('tg-flexivel')})\n`+
     `📐 *Volume estimado:* ${document.getElementById('vol').textContent}\n\n`+
-    (itensLista.length?`📦 *Itens selecionados:*\n${itensLista.join('\n')}\n\n`:'')+
+    (itensLista.length?`📦 *Itens:*\n${itensLista.join('\n')}\n\n`:'')+
     `🔧 *Desmontagem/Montagem:* ${getVal('tg-desmont')}\n`+
     `📦 *Embalagem:* ${getVal('tg-embal')}\n\n`+
     `👤 *Nome:* ${nome}\n`+
     `📧 *E-mail:* ${document.getElementById('email').value||'—'}\n`+
     `📱 *WhatsApp:* (${ddd}) ${num}`+
     (document.getElementById('obs').value?`\n💬 *Obs:* ${document.getElementById('obs').value}`:'');
-
   window.open('https://wa.me/5521980253307?text='+encodeURIComponent(txt),'_blank');
 }
 
